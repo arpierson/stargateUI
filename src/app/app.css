@@ -1,0 +1,15 @@
+main {
+    margin: 1rem 5rem;
+}
+
+h1 {
+  font-size: clamp(.5rem, 4vw + 1rem, 3rem);
+  font-family: "Science Gothic", sans-serif;
+}
+
+@media (max-width: 500px) {
+  h1 span.first-letter {
+    text-decoration: underline;
+    text-decoration-color: #fca311;
+  }
+}

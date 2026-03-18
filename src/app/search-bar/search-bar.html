@@ -1,0 +1,18 @@
+<div id="search-bar-wrapper">
+    <form (submit)="onSubmit($event)" id="search-bar">
+        <div class="input-field" id="search-box-select-wrapper">
+            <select [formField]="searchBar.category" (change)="categorySelection.set($any($event.target).value)" class="form-select" id="search-box-select">
+                <option  value="" disabled selected>Category</option>
+                <option value="getDutyByName">Astronaut Duty</option>
+                <option value="getPersonByName" disabled>Person (coming soon)</option>
+            </select>
+        </div>
+        <div class="input-group" id="search-box-group">
+            <input [formField]="searchBar.queryText" (change)="searchText.set($any($event.target).value)"  class="form-control" id="search-box-input" placeholder="Search" aria-label="Search">
+            <button (submit)="onSubmit($event)" [disabled]="isSubmitButtonDisabled()" class="btn btn-secondary" id="search-button">
+                <i class="bi bi-search" id="search-enabled-icon"></i>
+                <i class="bi bi-ban" id="search-disabled-icon"></i>
+            </button>
+        </div>
+    </form>
+</div>

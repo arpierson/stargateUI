@@ -1,0 +1,43 @@
+@if (errorData() != null) {
+    <div class="alert-wrapper">
+        <div class="alert alert-danger alert-custom" role="alert">
+            <span>{{ errorData() }}</span>
+        </div>
+    </div>
+} @else if (astronautDutyResponse()?.success) {
+    @if (astronautDutyResponse().astronautDuties.length) {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Rank</th>
+                    <th scope="col">Duty Title</th>
+                    <th scope="col">Start Date</th>
+                    <th scope="col">End Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (duty of astronautDutyResponse().astronautDuties; track duty.id) {
+                    <tr>
+                        <td>{{ duty.rank }}</td>
+                        <td>{{ duty.dutyTitle }}</td>
+                        <td>{{ duty.dutyStartDate | date:'dd-MMMM-yyyy'}}</td>
+                        <td>{{ duty.dutyEndDate | date:'dd-MMMM-yyyy' }}</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    } @else {
+        <div class="alert-wrapper">
+            <div class="alert alert-warning alert-custom" role="alert">
+                <span>No astronaut duties found.</span>
+            </div>
+        </div>
+    }
+} @else if (astronautDutyResponse()) {
+    <!-- This is a safety catch in case of a bug in the API that returns  -->
+    <div class="alert-wrapper">
+        <div class="alert alert-warning alert-custom" role="alert">
+            <span>{{ astronautDutyResponse().message }}</span>
+        </div>
+    </div>
+}
