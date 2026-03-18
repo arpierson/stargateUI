@@ -3,7 +3,6 @@ import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AstronautDutyService } from '../stargateApi';
 
-
 export interface IAstronautDutyModel {
   id: number;
   dutyStartDate: Date;
@@ -34,13 +33,11 @@ export interface IAstronautDutyResponse {
   templateUrl: './astronaut-duty.html',
   styleUrl: './astronaut-duty.css',
 })
-
 export class AstronautDuty {
   astronautDutyResponse: Signal<IAstronautDutyResponse>;
   errorData: Signal<string | null>;
 
-  constructor(private astronautDutyService: AstronautDutyService){
-  }
+  constructor(private astronautDutyService: AstronautDutyService) {}
 
   ngOnInit() {
     this.astronautDutyResponse = this.astronautDutyService.astronautDutyData;

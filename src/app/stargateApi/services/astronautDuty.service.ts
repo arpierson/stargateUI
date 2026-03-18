@@ -9,7 +9,7 @@
 */
 import { HttpClient, HttpContext, HttpContextToken, HttpErrorResponse, HttpEvent, HttpHeaders, HttpParams, HttpResponse } from "@angular/common/http";
 import { inject, Injectable, signal } from "@angular/core";
-import { catchError, Observable } from "rxjs";
+import { Observable } from "rxjs";
 import { CLIENT_CONTEXT_TOKEN_STARGATEAPI } from "../tokens";
 import { IRequestOptions, ICreateAstronautDuty } from "../models";
 import { IAstronautDutyResponse } from "../../astronaut-duty/astronaut-duty";
